@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCash Clone</title>
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Ensure No Scrolling */
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+
+        /* Container for Pages */
+        .page-container {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f0f2f5;
+        }
+
+        /* Login Page */
+        .login-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-container h1 {
+            color: #00aaff;
+            margin-bottom: 20px;
+        }
+
+        .login-container input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .login-container button {
+            width: 100%;
+            padding: 10px;
+            background-color: #00aaff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .login-container button:hover {
+            background-color: #0088cc;
+        }
+
+        /* Dashboard Page */
+        .dashboard-container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            background-color: #f0f2f5;
+            overflow: hidden;
+        }
+
+        .header {
+            background-color: #00aaff;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .header .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header .logout-btn {
+            background-color: #ff4444;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .header .logout-btn:hover {
+            background-color: #cc0000;
+        }
+
+        .balance-section {
+            text-align: center;
+            padding: 20px;
+            background-color: white;
+            margin: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .balance-section h2 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .balance-section h3 {
+            color: #00aaff;
+            font-size: 28px;
+        }
+
+        .banking-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            padding: 20px;
+            flex-grow: 1;
+        }
+
+        .banking-buttons button {
+            background-color: #00aaff;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .banking-buttons button:hover {
+            background-color: #0088cc;
+        }
+
+        .ad-section {
+            background-color: white;
+            padding: 20px;
+            margin: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .ad-section img {
+            max-width: 100%;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .ad-section p {
+            color: #333;
+            font-size: 14px;
+        }
+
+        /* Hide/Show Pages */
+        .hidden {
+            display: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            .banking-buttons {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="login-page" class="page-container">
+        <div class="login-container">
+            <h1>GCash Clone</h1>
+            <form id="login-form">
+                <input type="text" id="username" placeholder="Enter your name" required>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard-page" class="dashboard-container hidden">
+        <header class="header">
+            <div class="logo">GCash Clone</div>
+            <div class="user-info">
+                <span id="user-name">User</span>
+                <button class="logout-btn">Logout</button>
+            </div>
+        </header>
+        <div class="balance-section">
+            <h2>Welcome, <span id="display-name">User</span>!</h2>
+            <h3>Balance: ₱1,500,000.00</h3>
+        </div>
+        <div class="banking-buttons">
+            <button>Send Money</button>
+            <button>Pay Bills</button>
+            <button>Buy Load</button>
+            <button>Cash In</button>
+            <button>GLife</button>
+            <button>GSave</button>
+            <button>GLoan</button>
+            <button>GInvest</button>
+        </div>
+        <div class="ad-section">
+            <img src="https://via.placeholder.com/300x100?text=GCash+Ad" alt="Advertisement">
+            <p>Discover exclusive deals with GCash GLife!</p>
+        </div>
+    </div>
+
+    <script>
+        // Toggle between login and dashboard
+        const loginPage = document.getElementById('login-page');
+        const dashboardPage = document.getElementById('dashboard-page');
+        const loginForm = document.getElementById('login-form');
+        const usernameInput = document.getElementById('username');
+        const displayName = document.getElementById('display-name');
+        const userName = document.getElementById('user-name');
+        const logoutBtn = document.querySelector('.logout-btn');
+
+        // Login Form Submission
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = usernameInput.value || 'User';
+            localStorage.setItem('username', username);
+            displayName.textContent = username;
+            userName.textContent = username;
+            loginPage.classList.add('hidden');
+            dashboardPage.classList.remove('hidden');
+        });
+
+        // Logout Button
+        logoutBtn.addEventListener('click', function() {
+            localStorage.removeItem('username');
+            loginPage.classList.remove('hidden');
+            dashboardPage.classList.add('hidden');
+            usernameInput.value = '';
+        });
+
+        // Check if user is already logged in
+        window.addEventListener('DOMContentLoaded', function() {
+            const username = localStorage.getItem('username');
+            if (username) {
+                displayName.textContent = username;
+                userName.textContent = username;
+                loginPage.classList.add('hidden');
+                dashboardPage.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
